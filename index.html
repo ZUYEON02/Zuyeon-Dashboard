@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Zuyeon's Dashboard</title>
+    <link rel="stylesheet" href="Styles/style.css" />
+  </head>
+
+  <body>
+    <!-- 메뉴 버튼 -->
+    <button id="sidebar-toggle">☰</button>
+
+    <header id="weather">
+      <span></span>
+      <span></span>
+    </header>
+
+    <div class="container">
+      <!-- 왼쪽 사이드바: 캘린더 영역 -->
+      <aside class="sidebar">
+        <section id="calendar-container">
+          <header class="calendar-header">
+            <button id="prevMonth">&lt;</button>
+            <h2 id="currentMonthYear"></h2>
+            <button id="nextMonth">&gt;</button>
+          </header>
+          <table id="calendar">
+            <thead>
+              <tr>
+                <th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th>
+              </tr>
+            </thead>
+            <tbody id="calendar-body"></tbody>
+          </table>
+        </section>
+        <section id="selected-date-info">
+          <h3 id="focused-date">날짜를 선택하세요</h3>
+          <ul id="todo-list"></ul>
+        </section>
+
+        <nav id="quick-links">
+          <h4>Quick Links</h4>
+          <div class="links-container">
+            <a href="https://github.com" target="_blank" title="GitHub" class="link-text">GITHUB</a>
+            <a href="https://notion.so" target="_blank" title="Notion">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png" width="24" alt="Notion">
+            </a>
+            <a href="https://mail.google.com" target="_blank" title="Gmail">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Gmail_icon_%282020%29.svg/512px-Gmail_icon_%282020%29.svg.png" width="24" alt="Gmail">
+            </a>
+            <a href="https://youtube.com" target="_blank" title="YouTube">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/512px-YouTube_full-color_icon_%282017%29.svg.png" width="28" alt="YouTube">
+            </a>
+            <a href="https://gemini.google.com" target="_blank" title="Gemini" class="link-text">Gemini ✨</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- 중앙 메인 영역: 기존 기능들 -->
+      <main class="main-content">
+        <section id="pinned-container">
+          <h3 id="pinned-title" class="hidden">📌 주요 일정</h3>
+          <ul id="pinned-list"></ul>
+        </section>
+        
+        <article class="clock-greeting-section">
+          <h2 id="clock">00:00:00</h2>
+          <h1 class="hidden" id="Greeting"></h1>
+        </article>
+
+        <section id="input-section">
+          <form id="login" class="hidden">
+            <input required maxlength="15" type="text" placeholder="이름을 입력해주세요" id="login_input"/>
+          </form>
+
+          <form id="search-form">
+            <label for="search-input" class="hidden">Google 검색</label>
+            <input type="text" placeholder="Google 검색" id="search-input" autocomplete="off" />
+          </form>
+
+          <form id="todo-form">
+            <fieldset style="border: none; padding: 0; display: flex; gap: 8px; width: 100%;">
+              <legend class="hidden">새 할 일 추가</legend>
+              <input type="text" placeholder="할 일" required id="todo-input" />
+              <input type="time" id="todo-time" required />
+              <button type="submit">추가</button>
+            </fieldset>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="/Logics/greeting.js"></script>
+    <script src="/Logics/clock.js"></script>
+    <script src="/Logics/search.js"></script>
+    <script src="/Logics/todo.js"></script>
+    <script src="/Logics/weather.js"></script>
+    <script src="/Logics/calendar.js"></script>
+    <script src="/Logics/sidebar.js"></script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: 
+        radial-gradient(circle, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.7) 100%), 
+        url("../bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 메뉴 버튼 스타일 */
+#sidebar-toggle {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1.5rem;
+    padding: 8px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    z-index: 2000;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+#sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+/* 사이드바 애니메이션 설정 */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 300px;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 80px 20px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1500;
+    transform: translateX(-100%); /* 왼쪽으로 숨김 */
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+/* 캘린더 디자인 */
+#calendar-container {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+    transform: scale(0.95);
+    transform-origin: left top;
+    box-sizing: border-box;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-header h2 { font-size: 0.95rem; margin: 0; }
+.calendar-header button { background: none; border: none; color: white; cursor: pointer; font-size: 1rem; }
+
+#calendar { width: 100%; border-collapse: collapse; }
+#calendar th { font-size: 0.7rem; padding-bottom: 10px; opacity: 0.5; text-align: center; }
+#calendar td { text-align: center; padding: 6px 0; cursor: pointer; border-radius: 8px; font-size: 0.8rem; width: 14.28%; }
+#calendar td:hover { background: rgba(255, 255, 255, 0.15); }
+#calendar td.today { background: #ff6b6b; font-weight: bold; }
+#calendar td.selected { border: 1.5px solid white; }
+#calendar td.other { opacity: 0.25; }
+
+/* 사이드바 할 일 목록 */
+#focused-date {
+    font-size: 0.9rem;
+    margin: 20px 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.8;
+}
+
+#todo-list { list-style: none; padding: 0; margin: 0; overflow-y: auto; flex: 1; }
+#todo-list li {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 메인 영역 */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    width: 100%;
+}
+
+/* 핀 고정 영역 */
+#pinned-container { width: 100%; max-width: 550px; margin-bottom: 30px; text-align: center; }
+#pinned-list { list-style: none; padding: 0; }
+#pinned-list li {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 12px 25px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    border-left: 4px solid #ff6b6b;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 시계, 검색, 입력 폼 */
+#clock { font-size: 5.5rem; margin: 0 0 10px 0; font-weight: 700; text-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+#search-form { width: 100%; max-width: 450px; margin-bottom: 25px; }
+#search-input { width: 100%; border-radius: 25px; padding: 12px 20px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.1); color: white; text-align: center; font-size: 1.1rem; outline: none; transition: 0.3s; }
+#search-input:focus { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.3); }
+
+#login { margin-bottom: 20px; }
+#login_input { background: none; border: none; border-bottom: 2px solid white; color: white; font-size: 1.5rem; text-align: center; outline: none; padding: 5px; }
+
+#todo-form { display: flex; gap: 8px; width: 100%; max-width: 450px; }
+#todo-input, #todo-time { background: rgba(255,255,255,0.12); border: none; border-radius: 10px; padding: 10px; color: white; font-size: 0.9rem; outline: none; }
+#todo-input { flex: 3; }
+#todo-time { flex: 1.2; }
+#todo-form button { background: #ff6b6b; color: white; border: none; border-radius: 10px; padding: 0 15px; cursor: pointer; font-weight: 600; }
+
+/* 날씨 */
+header#weather {
+    position: fixed; top: 30px; right: 30px;
+    display: flex; flex-direction: column; align-items: flex-end;
+    color: white; z-index: 1000; text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+header#weather span:first-child { font-size: 1.4rem; font-weight: 800; }
+
+.hidden { display: none !important; }
+li button { background: none; border: none; cursor: pointer; font-size: 0.9rem; opacity: 0.6; }
+li button:hover { opacity: 1; }
+
+/* 퀵 링크 스타일 */
+nav#quick-links {
+    margin-top: auto; /* 사이드바 최하단으로 밀기 */
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav#quick-links h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+    text-align: center;
+}
+
+.links-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.links-container a {
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+}
+
+.links-container a:hover {
+    transform: translateY(-5px) scale(1.2);
+    filter: drop-shadow(0 5px 15px rgba(255, 107, 107, 0.4));
+}
+
+/* 사이드바 내부 정렬 보강 */
+.sidebar {
+    justify-content: flex-start !important;
+}
+
+#selected-date-info {
+    max-height: 40vh; /* 캘린더+할 일 목록 높이 제한 */
+    overflow-y: auto;
+}
+
+#quick-links {
+    margin-top: 20px !important;
+    display: block !important;
+}
+
+nav#quick-links {
+    margin-top: 20px !important;
+    display: block !important;
+}
+
+/* 퀵 링크 텍스트 및 이미지 최적화 */
+.link-text {
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.links-container img {
+    display: block;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.links-container a:hover img {
+    transform: scale(1.2);
+}
+
+.links-container {
+    gap: 15px; /* 간격 살짝 조정 */
+}
